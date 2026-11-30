@@ -14,6 +14,9 @@ package com.fp.b04exception;
         1.创建一个异常对象
         2.将异常信息使用红色文字展示到控制台
         3.终止程序
+    自己处理异常：
+        1.抛异常：延迟处理异常
+            throws
  */
 public class D01ExceptionBase {
     public static void main(String[] args) {
