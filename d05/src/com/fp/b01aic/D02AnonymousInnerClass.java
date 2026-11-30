@@ -1,4 +1,4 @@
-package com.fp.aic;
+package com.fp.b01aic;
 
 public class D02AnonymousInnerClass {
     public static void main(String[] args) {

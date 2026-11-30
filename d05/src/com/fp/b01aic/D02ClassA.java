@@ -1,4 +1,4 @@
-package com.fp.aic;
+package com.fp.b01aic;
 
 
 public abstract class D02ClassA {

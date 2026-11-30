@@ -1,4 +1,4 @@
-package com.fp.lambda;
+package com.fp.b02lambda;
 
 /*
     目标：lambda是JDK 8之后引入的一种新的函数式编程的语法，用于简化匿名内部类的写法

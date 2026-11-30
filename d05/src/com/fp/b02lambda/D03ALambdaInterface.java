@@ -1,4 +1,4 @@
-package com.fp.lambda;
+package com.fp.b02lambda;
 
 /*
     优化接口参数
