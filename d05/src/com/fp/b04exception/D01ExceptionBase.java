@@ -17,6 +17,10 @@ package com.fp.b04exception;
     自己处理异常：
         1.抛异常：延迟处理异常
             throws
+        2.抓异常：
+            try...catch
+            try...catch...finally
+            当catch中异常类型有继承关系时，大类型需要放到后面
  */
 public class D01ExceptionBase {
     public static void main(String[] args) {
