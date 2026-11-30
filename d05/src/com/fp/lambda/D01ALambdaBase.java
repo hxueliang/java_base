@@ -8,6 +8,9 @@ package com.fp.lambda;
  */
 public class D01ALambdaBase {
     public static void main(String[] args) {
-
+        D01InterfaceA a = () -> {
+            System.out.println("使用Lambda方式重写method方法");
+        };
+        a.method();
     }
 }
