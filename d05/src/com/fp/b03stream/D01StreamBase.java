@@ -19,11 +19,14 @@ import java.util.stream.Stream;
         终结操作：
             遍历：forEach
             收集：count
+        注意事项：
+            Stream主打就是简化数组和集合的操作，建议我们链式编程一站到底，Stream流只能被操作一次，不能重复操作
 
  */
 public class D01StreamBase {
     public static void main(String[] args) {
         list2Stream();
+        list2Stream2();
         array2Stream();
     }
 
@@ -39,6 +42,15 @@ public class D01StreamBase {
 
         Stream<String> stream2 = list.stream();
         System.out.println(stream2.count());
+    }
+
+    private static void list2Stream2() {
+        List<String> list = new ArrayList<>();
+        list.add("张三");
+        list.add("李四");
+        list.add("王五");
+        list.stream().forEach(e -> System.out.println(e));
+        System.out.println(list.stream().count());
     }
 
     private static void array2Stream() {
