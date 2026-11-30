@@ -12,6 +12,13 @@ import java.util.stream.Stream;
             Stream<String> stream = 集合名.stream()
         数组转Stream：
             Stream<String> stream = Arrays.stream(数组名);
+    使用Stream对象：
+        中间操作：
+            过滤：filter
+            映射：map
+        终结操作：
+            遍历：forEach
+            收集：count
 
  */
 public class D01StreamBase {
@@ -28,6 +35,10 @@ public class D01StreamBase {
         list.add("王五");
 
         Stream<String> stream = list.stream();
+        stream.forEach(e -> System.out.println(e));
+
+        Stream<String> stream2 = list.stream();
+        System.out.println(stream2.count());
     }
 
     private static void array2Stream() {
