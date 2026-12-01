@@ -8,7 +8,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * 1. 创建一个类
  * 2. 添加@SpringBootApplication注解
  * 3. 添加main方法
- * 4. 启动应用
+ * 4. 启动应用：点击运行main方法
+ * 5. 访问应用：http://localhost:8080/hello?name=xxx
  */
 @SpringBootApplication
 public class App {
