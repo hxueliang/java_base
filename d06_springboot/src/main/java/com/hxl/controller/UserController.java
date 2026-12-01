@@ -2,6 +2,7 @@ package com.hxl.controller;
 
 import com.hxl.pojo.User;
 import com.hxl.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -9,7 +10,8 @@ import java.util.List;
 
 @RestController
 public class UserController {
-    private UserService userService = new UserService();
+    @Autowired // 此注解标注在属性上, 表示从Spring容器中获取UserService类型的对象赋值给当前属性userService
+    private UserService userService;
 
     @RequestMapping("/findAll")
     public List<User> findAll() {
