@@ -3,13 +3,16 @@ package com.hxl.service.impl;
 import com.hxl.dao.UserDao;
 import com.hxl.pojo.User;
 import com.hxl.service.UserService;
-import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Component // 此注解标注在类上, 表示创建当前类对象, 并且将此对象放入Spring容器中
+// @Component // 此注解标注在类上, 表示创建当前类对象, 并且将此对象放入Spring容器中
+@Service
 public class UserServiceImpl implements UserService {
-    private UserDao userDao = new UserDao();
+    @Autowired
+    private UserDao userDao;
 
     public List<User> findAll() {
 

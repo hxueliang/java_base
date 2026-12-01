@@ -1,9 +1,12 @@
 package com.hxl.dao;
 
 import com.hxl.pojo.User;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+// @Component
+@Repository
 public class UserDao {
     public List<User> findAll() {
 

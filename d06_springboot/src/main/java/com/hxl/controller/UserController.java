@@ -8,6 +8,14 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/*
+    IOC：控制反转，将对象的创建权交给spring容器管理，让spring容器帮我们创建对象，并将对象存入IOC容器中
+        @Component：标注当前类的对象需要被放到IOC容器中，专门用于标注普通层的beam
+            @Controller：专门用于标注控制层的beam
+            @Service：专门用于标注服务层的beam
+            @Repository：专门用于标注dao层的beam
+            他们三个和@Component功能一样，只是标注的场景不同
+ */
 @RestController
 public class UserController {
     @Autowired // 此注解标注在属性上, 表示从Spring容器中获取UserService类型的对象赋值给当前属性userService
