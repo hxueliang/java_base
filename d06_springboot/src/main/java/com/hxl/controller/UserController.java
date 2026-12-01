@@ -15,6 +15,13 @@ import java.util.List;
             @Service：专门用于标注服务层的beam
             @Repository：专门用于标注dao层的beam
             他们三个和@Component功能一样，只是标注的场景不同
+    DI：依赖注入，从IOC容器中通过类型获取对象
+        @Autowired：从IOC容器中获取对应类型的对象赋值给当前属性
+            如果一个类型的bean在IOC容器中有多个该如何处理
+                1.不要手贱在IOC容器中存放多个相同类型的bean（常用）
+                2.使用@Qualifier("bean的id")注解，指定要获取的bean的id。(不常用，因为要改@Autowired所在的层，相当于两层耦合了)
+                3.使用@Primary注解，指定默认的bean。(不常用)
+                4.使用@Resource(name="bean的名字")注解，指定要获取的bean的id。(不常用)
  */
 @RestController
 public class UserController {
