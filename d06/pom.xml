@@ -9,11 +9,36 @@
     <version>1.0-SNAPSHOT</version>
 
     <dependencies>
+        <!--导入依赖：导入spring-boot-starter-web依赖-->
+        <!--依赖传递：导入一个依赖，会自动导入这个依赖所依赖的其他依赖-->
+        <!--处理依赖冲突：
+                1.直接依赖冲突：后面的会覆盖前面的
+                2.直接依赖与间接依赖冲突：以直接依赖为主
+                3.间接依赖与间接依赖冲突：以传递路径层级最短的为主
+                4.间接依赖与间接依赖冲突并且路径层级相同：以pom.xml文件中，谁先声明，就以谁为主
+        -->
+        <!--依赖范围：
+                compile：默认范围，编译时、测试时、运行时都有效
+                provided：编译时、测试时有效，运行时无效
+                runtime：测试时、运行时有效，编译时无效
+                test：只在测试时有效
+                system：类似provided，需要指定路径
+                import：导入依赖，用于导入bill of materials
+        -->
+
         <!--lombok依赖-->
         <dependency>
             <groupId>org.projectlombok</groupId><!--组织名-->
             <artifactId>lombok</artifactId><!--项目名-->
             <version>1.18.38</version><!--版本号-->
+        </dependency>
+
+        <!--导入spring-boot-starter-web依赖-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <version>3.4.13</version>
+            <scope>compile</scope><!--依赖范围-->
         </dependency>
     </dependencies>
 
