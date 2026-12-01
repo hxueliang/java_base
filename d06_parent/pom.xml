@@ -37,4 +37,18 @@
             <version>1.18.38</version>
         </dependency>
     </dependencies>
+    <!--
+        家规：不能被子类直接继承,但是限制子类使用这个坐标的版本信息
+            在父工程中<dependencyManagement>中<dependencies> 做家规管理
+    -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- 导入mysql的驱动jar包-->
+            <dependency>
+                <groupId>mysql</groupId>
+                <artifactId>mysql-connector-java</artifactId>
+                <version>8.0.25</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 </project>

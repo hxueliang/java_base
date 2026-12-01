@@ -22,4 +22,12 @@
         <relativePath>../d06_parent/pom.xml</relativePath>
     </parent>
 
+    <!--导入mysql依赖-->
+    <dependencies>
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+        </dependency>
+    </dependencies>
+
 </project>
