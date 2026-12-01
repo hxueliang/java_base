@@ -23,4 +23,18 @@
         <module>../d06_child2</module>
         <module>../d06_child3</module>
     </modules>
+
+    <!--目标：在父工程设置依赖，给子工程使用，子工程继承父工程-->
+    <!--
+        家产：可以被子类直接继承使用, 共享的依赖其实就是家产
+            在父工程中<dependencies>这个标签定义的都是家产, 可以被子类直接继承使用!!!
+            注意: 只有当所有的子类都要使用的东西才放到家产中,否则不要放!!!
+    -->
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.38</version>
+        </dependency>
+    </dependencies>
 </project>

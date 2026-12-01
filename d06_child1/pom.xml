@@ -14,4 +14,12 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <!--继承父工程-->
+    <parent>
+        <groupId>com.hxl</groupId>
+        <artifactId>d06_parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+        <relativePath>../d06_parent/pom.xml</relativePath>
+    </parent>
+
 </project>
