@@ -1,5 +1,6 @@
 package com.hxl.testmp;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.hxl.dao.StudentDao;
 import com.hxl.pojo.Student;
 import org.junit.jupiter.api.Test;
@@ -57,5 +58,45 @@ public class MPTest {
     public void testDeleteByIds() {
         int i = studentDao.deleteByIds(List.of(3, 5));
         System.out.println(i);
+    }
+
+    @Test
+    public void testQueryWrapper() {
+        /*
+            条件查询
+                基础条件：
+                    >：gt
+                    <：lt
+                    >=：ge
+                    <=：le
+                    =：eq
+                    !=：ne
+                简化条件：
+                    between 小值 and 大值
+                    xxx in (值1, 值2...)
+                null：
+                    is null：
+                    is not null：
+                模糊查询：
+                    like：
+                    likeRight：
+                    likeLeft：
+                    %：匹配任意字符
+                    _：匹配任意一个字符
+         */
+        QueryWrapper<Student> qw = new QueryWrapper<>();
+        // UpdateWrapper<Student> qw = new UpdateWrapper<>();
+        
+        // qw.gt("age", 20); // > 20
+        // qw.ge("age", 19).le("age", 20); // >= 19 and <= 20
+        // qw.lt("age", 19).or().gt("age", 20); // < 19 or > 20
+        // qw.between("age", 18, 20); // >= 18 and <= 20
+        // qw.in("age", 18, 20); // = 18 or = 20
+        // qw.isNotNull("age");
+        // qw.like("name", "张"); // %张%
+        qw.likeRight("name", "张"); // 张%
+
+        List<Student> list = studentDao.selectList(qw);
+        list.forEach(System.out::println);
     }
 }
