@@ -140,4 +140,18 @@ public class MPTest {
         List<Student> list = studentDao.selectList(qw);
         list.forEach(System.out::println);
     }
+
+    @Test
+    public void testSelectOrder() {
+        LambdaQueryWrapper<Student> qw = new LambdaQueryWrapper<>();
+        // LambdaUpdateWrapper<Student> qw = new LambdaUpdateWrapper<>();
+
+        qw
+                .select(Student::getName, Student::getAge) // 投影
+                .orderByDesc(Student::getAge) // 排序
+                .orderByAsc(Student::getName);
+
+        List<Student> list = studentDao.selectList(qw);
+        list.forEach(System.out::println);
+    }
 }
