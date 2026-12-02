@@ -1,7 +1,5 @@
 package com.hxl.entities;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -19,7 +17,7 @@ public class Student {
         IdType.ASSIGN_ID: 手动输入, 如果没有手动输入, 则使用雪花算法生成
         IdType.ASSIGN_UUID: 使用UUID
      */
-    @TableId(type = IdType.AUTO)
+    // @TableId(type = IdType.AUTO)
     private Integer id;
     private String name;
     private Integer age;
