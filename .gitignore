@@ -67,3 +67,5 @@ spring-boot-configuration-processor/
 # 放行 ./d07/src/test 整个目录以及里面全部文件
 !d07/src/test
 !d07/src/test/**
+!d08/src/test
+!d08/src/test/**
