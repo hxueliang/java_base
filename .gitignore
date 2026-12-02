@@ -63,3 +63,7 @@ spring-boot-configuration-processor/
 # 数据库
 *.h2.db
 *.mv.db
+
+# 放行 ./d07/src/test 整个目录以及里面全部文件
+!d07/src/test
+!d07/src/test/**
