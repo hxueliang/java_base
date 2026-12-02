@@ -74,6 +74,14 @@ public class MPTest {
     }
 
     @Test
+    public void testDeleteWrapper() {
+        LambdaQueryWrapper<Student> lqw = new LambdaQueryWrapper<>();
+        lqw.eq(Student::getAge, 18);
+        int delete = studentDao.delete(lqw);
+        System.out.println(delete);
+    }
+
+    @Test
     public void testQueryWrapper() {
         /*
             条件查询
