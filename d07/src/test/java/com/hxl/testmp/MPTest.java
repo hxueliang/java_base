@@ -2,6 +2,7 @@ package com.hxl.testmp;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.hxl.dao.StudentDao;
 import com.hxl.pojo.Student;
 import org.junit.jupiter.api.Test;
@@ -153,5 +154,15 @@ public class MPTest {
 
         List<Student> list = studentDao.selectList(qw);
         list.forEach(System.out::println);
+    }
+
+    @Test
+    public void testSelectPage() {
+        Page<Student> page = new Page<>(1, 5);
+        studentDao.selectPage(page, null);
+        List<Student> records = page.getRecords();
+        for (Student record : records) {
+            System.out.println(record);
+        }
     }
 }
