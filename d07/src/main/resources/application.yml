@@ -9,3 +9,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
   profiles:
     active: local # 激活 local 配置
+mybatis-plus:
+  configuration:
+    # 如果项目无日志框架，可以考虑指定为 org.apache.ibatis.logging.stdout.StdOutImpl (请勿在实际生产中使用).
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
