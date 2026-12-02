@@ -34,11 +34,24 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!--导入lombok的依赖-->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
         <!--导入junit的起步依赖（只在测试阶段生效，需要 test 作用域）-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
+        </dependency>
+
+        <!--导入mybatis-plus的起步依赖-->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+            <version>3.5.18</version>
         </dependency>
     </dependencies>
 
