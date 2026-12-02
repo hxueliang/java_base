@@ -63,6 +63,17 @@ public class MPTest {
     }
 
     @Test
+    public void testUpdateWrapper() {
+        LambdaQueryWrapper<Student> lqw = new LambdaQueryWrapper<>();
+        lqw.eq(Student::getName, "王五五");
+        Student student = new Student();
+        student.setName("小明");
+        student.setAge(25);
+        int update = studentDao.update(student, lqw);
+        System.out.println(update);
+    }
+
+    @Test
     public void testQueryWrapper() {
         /*
             条件查询
