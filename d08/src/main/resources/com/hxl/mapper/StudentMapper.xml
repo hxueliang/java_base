@@ -24,4 +24,20 @@
             <if>：当值有效才添加，所有类型都要做非null效验，String类型还要做非空串效验
         -->
     </select>
+
+    <delete id="deleteByAges">
+        delete from xl_student
+        where age in
+        <foreach collection="ages" item="age" open="(" close=")" separator=",">
+            #{age}
+        </foreach>
+        <!--
+            <foreach>
+                collection：设置遍历的参数，类型为数组或集合
+                item：设置遍历参数的别名
+                open：设置遍历前的开始符
+                close：设置遍历后的结束符
+                separator：设置遍历中的分隔符
+        -->
+    </delete>
 </mapper>

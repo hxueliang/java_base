@@ -28,4 +28,6 @@ public interface StudentMapper extends BaseMapper<Student> {
     public List<Student> findAll();
 
     public List<Student> findByCondition(String name, Integer age);
+
+    public int deleteByAges(Integer... ages);
 }

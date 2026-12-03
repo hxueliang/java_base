@@ -54,4 +54,11 @@ public class StudentMapperTest {
         List<Student> students = studentMapper.findByCondition(name, age);
         students.forEach(System.out::println);
     }
+
+    @Test
+    public void testDeleteByAgesDynamicSQL() {
+        int i = studentMapper.deleteByAges(22, 29, 35);
+        System.out.println(i);
+    }
+
 }
