@@ -1,6 +1,5 @@
 package com.hxl.entities;
 
-import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -20,9 +19,9 @@ public class Student {
      */
     // @TableId(type = IdType.AUTO)
     private Integer id;
-    @TableField("name") // 注解用于标注实体类普通属性和表中的普通列不一致的问题,
-    private String username;
+    // @TableField("name") // 注解用于标注实体类普通属性和表中的普通列不一致的问题,
+    private String name;
     private Integer age;
-    @TableField(exist = false) // 属性在表中不存在的问题
-    private String email;
+    // @TableField(exist = false) // 属性在表中不存在的问题
+    // private String email;
 }
