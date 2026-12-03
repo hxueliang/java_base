@@ -17,3 +17,4 @@ mybatis-plus:
     db-config:
       table-prefix: xl_ # 设置表名的统一前缀为xl_
       id-type: auto # 设置统一的id生成策略
+  # mapper-locations: classpath*:/resources目录下的目录名/**/*.xml
