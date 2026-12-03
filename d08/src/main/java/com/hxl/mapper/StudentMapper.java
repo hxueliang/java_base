@@ -9,6 +9,7 @@ import java.util.List;
 
 @Mapper
 public interface StudentMapper extends BaseMapper<Student> {
+    // 自定义SQL，注解方式
     @Select("select * from xl_student")
     public List<Student> findAll();
 }
