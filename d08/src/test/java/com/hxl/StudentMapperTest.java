@@ -1,10 +1,13 @@
 package com.hxl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.hxl.entities.Student;
 import com.hxl.mapper.StudentMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+
+import java.util.List;
 
 @SpringBootTest
 public class StudentMapperTest {
@@ -17,5 +20,24 @@ public class StudentMapperTest {
         Student student = new Student(null, "小花", 18);
         int insert = studentMapper.insert(student);
         System.out.println(insert);
+    }
+
+    /*
+        动态SQL
+        1.mp的方式：单表动态sql查询
+     */
+    @Test
+    public void testSelectDynamicSQL() {
+        String name = "李";
+        // String name = "";
+        // String name = null;
+        Integer age = 19;
+        // Integer age = null;
+
+        LambdaQueryWrapper<Student> lqw = new LambdaQueryWrapper<>();
+        lqw.like(name != null && name.length() > 0, Student::getName, name)
+                .eq(age != null, Student::getAge, age);
+        List<Student> students = studentMapper.selectList(lqw);
+        students.forEach(System.out::println);
     }
 }
