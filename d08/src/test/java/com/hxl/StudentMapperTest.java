@@ -23,8 +23,7 @@ public class StudentMapperTest {
     }
 
     /*
-        动态SQL
-        1.mp的方式：单表动态sql查询
+        动态SQL-1.mp的方式：单表动态sql查询
      */
     @Test
     public void testSelectDynamicSQL() {
@@ -38,6 +37,21 @@ public class StudentMapperTest {
         lqw.like(name != null && name.length() > 0, Student::getName, name)
                 .eq(age != null, Student::getAge, age);
         List<Student> students = studentMapper.selectList(lqw);
+        students.forEach(System.out::println);
+    }
+
+    /*
+        动态SQL-2.xml的方式：单表/多表动态sql查询
+    */
+    @Test
+    public void testSelectDynamicSQL2() {
+        String name = "李";
+        // String name = "";
+        // String name = null;
+        Integer age = 19;
+        // Integer age = null;
+
+        List<Student> students = studentMapper.findByCondition(name, age);
         students.forEach(System.out::println);
     }
 }

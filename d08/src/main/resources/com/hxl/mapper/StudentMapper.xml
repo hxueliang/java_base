@@ -7,4 +7,21 @@
         select *
         from xl_student
     </select>
+    <select id="findByCondition" resultType="com.hxl.entities.Student">
+        select * from xl_student
+        <where>
+            <if test="name != null and name != ''">
+                name like concat('%',#{name},'%')
+            </if>
+            <if test="age != null">
+                and age = #{age}
+            </if>
+        </where>
+        <!--
+            获取参数：#{参数名}
+            字符串拼接：concat(值1, 值2...)
+            <where>：可以去除第一个没用的and
+            <if>：当值有效才添加，所有类型都要做非null效验，String类型还要做非空串效验
+        -->
+    </select>
 </mapper>
