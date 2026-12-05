@@ -30,6 +30,13 @@ public class DeptController {
                     LocalDate time
                     LocalTime time
             2. 路径传参: /v1/v2
+                格式
+                    @XxxMapping("/{参数名1}/{参数名2}")
+                    public void method(@PathVariable("参数名1") String 参数名1, @PathVariable("参数名2") String 参数名2)
+                注意事项
+                    1.路径参数必须使用@PathVariable注解标，否则，会以为是查询参数
+                    2.路径参数都是必传项，否则路径不配置
+                    3.如果是时间类型参数，需要使用@DateTimeFormat注解指定格式
             3. 请求体传参: {"name": "hxl", "age": 18}
      */
     @GetMapping
