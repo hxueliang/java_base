@@ -22,7 +22,16 @@
     </properties>
 
     <dependencies>
-        <!-- 导入spring-web的起步依赖 -->
+        <!--
+            导入spring-web的起步依赖
+            功能
+                解决和前端请求对接的问题
+                内置Tomcat服务器
+                做了IOC容器
+                可以DI注入bean支使用
+                转换JSON格式参数
+                ...
+        -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
