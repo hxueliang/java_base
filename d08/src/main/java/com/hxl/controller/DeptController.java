@@ -2,10 +2,7 @@ package com.hxl.controller;
 
 import com.hxl.entities.Result;
 import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 
@@ -52,6 +49,16 @@ public class DeptController {
                 200,
                 "查询成功",
                 name + " " + status + " " + page + " " + pageSize + " " + time
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    public Result deleteById(@PathVariable("id") String id) {
+        // http://localhost:8080/depts/id
+        return new Result(
+                200,
+                "删除成功",
+                id
         );
     }
 }
