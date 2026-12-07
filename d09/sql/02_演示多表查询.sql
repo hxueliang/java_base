@@ -104,3 +104,27 @@ select *
 from tb_dept,
      tb_emp;
 
+
+/**********************内连接(查询多张表的交集)**********************/
+/*
+  显式内连接语法：
+    select 字段列表
+    from 表1
+        [inner] join 表2 on 表1和表2的关联条件
+        [inner] join 表3 on 前表和表3的关联条件
+  隐式内连接语法：
+    select 字段列表
+    from 表1, 表2, ...
+    where 关联条件;
+ */
+/**********************案例：查询所有员工的ID，姓名，及所属的部门名称**********************/
+-- 显式
+select tb_emp.id, tb_emp.name, tb_dept.name
+from tb_emp
+         inner join tb_dept on tb_emp.dept_id = tb_dept.id;
+-- 隐式
+select tb_emp.id, tb_emp.name, tb_dept.name
+from tb_dept,
+     tb_emp
+where tb_emp.dept_id = tb_dept.id;
+
