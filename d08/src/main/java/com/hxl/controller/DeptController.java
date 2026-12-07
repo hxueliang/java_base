@@ -34,7 +34,15 @@ public class DeptController {
                     1.路径参数必须使用@PathVariable注解标，否则，会以为是查询参数
                     2.路径参数都是必传项，否则路径不配置
                     3.如果是时间类型参数，需要使用@DateTimeFormat注解指定格式
-            3. 请求体传参: {"name": "hxl", "age": 18}
+            3. JSON格式参数: {"name": "hxl", "age": 18}
+                对象JSON: 自定义一个和JSON格式一致的Java类，使用Java类接收
+                    时间格式属性
+                        @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+                        private LocalDateTime createTime;
+                数组JSON: 自定义一个和JSON格式一致的Java类，使用List<Java类>接收
+                注意事项
+                    1. JSON格式参数，需要使用@PostMapping注解
+                    2. JSON格式参数，需要使用@RequestBody注解
      */
     @GetMapping
     public Result findAll(
@@ -59,6 +67,16 @@ public class DeptController {
                 200,
                 "删除成功",
                 id
+        );
+    }
+
+    @PostMapping()
+    public Result add(@RequestBody Object json) {
+        // http://localhost:8080/depts/id
+        return new Result(
+                200,
+                "添加成功",
+                json
         );
     }
 }
