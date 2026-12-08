@@ -263,3 +263,69 @@ where salary > (select salary
                       group by dept_id) as t1
                 where t1.dept_id = tb_emp.dept_id);
 
+
+/**********************练习**********************/
+/**********************1. 查询 "教研部" 性别为 男，且在 "2011-05-01" 之后入职的员工信息**********************/
+-- 1.
+select id
+from tb_dept
+where name = '教研部';
+-- 2.
+select *
+from tb_emp
+where dept_id = (select id from tb_dept where name = '教研部')
+  and gender = 1
+  and entry_date > '2011-05-01';
+
+/**********************2. 查询工资 低于公司平均工资的 且 性别为男 的员工信息**********************/
+-- 1.
+select avg(salary) salary
+from tb_emp;
+-- 2.
+select *
+from tb_emp
+where salary < (select avg(salary) salary from tb_emp)
+  and gender = 1;
+
+/**********************3. 查询部门人数超过 7 人的部门名称**********************/
+-- 1.
+select dept_id
+from tb_emp
+group by dept_id
+having count(*) > 7;
+-- 2.
+select name
+from tb_dept
+where id in (select dept_id
+             from tb_emp
+             group by dept_id
+             having count(*) > 7);
+
+/**********************4. 查询在 "2010-05-01" 后入职，且薪资高于 10000 的 "教研部" 员工信息，并根据薪资倒序排序**********************/
+-- 1.
+select id
+from tb_dept
+where name = '教研部';
+-- 2.
+select *
+from tb_emp
+where entry_date > '2010-05-01'
+  and salary > 10000
+  and dept_id = (select id
+                 from tb_dept
+                 where name = '教研部')
+order by salary desc;
+
+/**********************5. 查询工资 低于本部门平均工资的员工信息【难】**********************/
+-- 1.
+select dept_id, avg(salary) salary
+from tb_emp
+group by dept_id;
+-- 2.
+select *
+from tb_emp
+where salary < (select salary
+                from (select dept_id, avg(salary) salary
+                      from tb_emp
+                      group by dept_id) as t1
+                where t1.dept_id = tb_emp.dept_id);
