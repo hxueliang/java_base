@@ -128,3 +128,29 @@ from tb_dept,
      tb_emp
 where tb_emp.dept_id = tb_dept.id;
 
+
+/**********************外连接(查询某一张表的所有以及和其他表的交集陪分)**********************/
+/*
+  左外：首先要显示出左表的全部，然后使用连接条件匹配右表，能匹配中的就显示，匹配不中的显示为null
+    select * from 表1
+      left [outer] join 表2 on 连接条件
+      left [outer] join 表3 on 连接条件
+      ...
+      where 其他条件
+  右外：首先要显示出右表的全部，然后使用连接条件匹配左表，能匹配中的就显示，匹配不中的显示为null
+    select * from 表1
+      right [outer] join 表2 on 连接条件
+      right [outer] join 表3 on 连接条件
+      ...
+      where 其他条件
+ */
+/**********************案例1：查询员工表 所有 员工的姓名, 和对应的部门名称 (左外连接)**********************/
+select tb_emp.name, tb_dept.name
+from tb_emp
+         left outer join tb_dept on tb_emp.dept_id = tb_dept.id;
+
+/**********************案例2：查询部门表 所有 部门的名称, 和对应的员工名称 (右外连接)**********************/
+select tb_emp.name, tb_dept.name
+from tb_emp
+         right outer join tb_dept on tb_emp.dept_id = tb_dept.id;
+
