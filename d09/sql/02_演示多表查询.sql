@@ -185,7 +185,6 @@ where entry_date = '2000-01-01';
 select *
 from tb_emp
 where entry_date = (select min(tb_emp.entry_date) from tb_emp);
-
 /**********************案例2：查询在 阮小五 入职之后入职的员工信息**********************/
 -- 1.查询阮小五的入职日期
 select tb_emp.entry_date
@@ -199,7 +198,6 @@ where tb_emp.entry_date > '2015-01-01';
 select *
 from tb_emp
 where tb_emp.entry_date > (select tb_emp.entry_date from tb_emp where name = '阮小五');
-
 
 /**********************列/行子查询**********************/
 /*
@@ -237,4 +235,31 @@ select *
 from tb_emp
 where (salary, job) = (select salary, job from tb_emp where name = '李忠')
   and name != '李忠';
+
+/**********************表子查询**********************/
+/*
+    表子查询：结果是多行多列
+    一般会将子查询的结果当成一张拟表，再和其他表进行联查
+ */
+/**********************案例1：获取每个部门中薪资最高的员工信息**********************/
+-- 1.按照部门分组，求最高薪资 select dept_id, max(salary) salary from tb_emp group by dept_id;
+select dept_id, max(salary) salary
+from tb_emp
+group by dept_id;
+-- 2.
+select *
+from tb_emp
+where salary = (select salary
+                from (select dept_id, max(salary) salary
+                      from tb_emp
+                      group by dept_id) as t1
+                where t1.dept_id = tb_emp.dept_id);
+/**********************案例2：获取每个部门中薪资大于平均薪资的员工信息**********************/
+select *
+from tb_emp
+where salary > (select salary
+                from (select dept_id, avg(salary) salary
+                      from tb_emp
+                      group by dept_id) as t1
+                where t1.dept_id = tb_emp.dept_id);
 
