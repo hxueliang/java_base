@@ -154,3 +154,48 @@ select tb_emp.name, tb_dept.name
 from tb_emp
          right outer join tb_dept on tb_emp.dept_id = tb_dept.id;
 
+
+/**********************子查询**********************/
+/*
+    子查询，又称为嵌套查询，指的是SQL语句中嵌套select语句，格式如下：
+    select * from t1 where column1 = (select column1 from t2)
+    子查询外部的语句可以是insert / update / delete / select 的任何一个，最常见的是 select
+    根据子查询结果的不同分为：
+        1.标量子查询：子查询返回的结果是单个值（数字、字符串、日期等）
+        2.列/行子查询：子查询返回的结果是多个值
+        3.表子查询：子查询返回的结果是多行多列
+    子查询的要点是，先对需求做拆分，明确具体的步骤，然后再逐条编写SQL语句。 最终将多条SQL语句合并为一条
+ */
+
+/**********************标量子查询**********************/
+/*
+    子查询返回的结果是单个值（数字、字符串、日期等），常用的操作符：=  >  < 等
+    常用格式：select 字段列表 from 表 where 字段名 = (子查询)
+ */
+
+/**********************案例1：查询 最早入职 的员工信息**********************/
+-- 1.查询入职最早的日期
+select min(tb_emp.entry_date)
+from tb_emp;
+-- 2.查询入职日期和这个日期相同的员工
+select *
+from tb_emp
+where entry_date = '2000-01-01';
+-- 因为步骤的结果是单个值，所以合并以上两步，就是标量子查询
+select *
+from tb_emp
+where entry_date = (select min(tb_emp.entry_date) from tb_emp);
+
+/**********************案例2：查询在 阮小五 入职之后入职的员工信息**********************/
+-- 1.查询阮小五的入职日期
+select tb_emp.entry_date
+from tb_emp
+where name = '阮小五';
+-- 2.查询入职日期大于阮小五的入职日期
+select *
+from tb_emp
+where tb_emp.entry_date > '2015-01-01';
+-- 3.合并
+select *
+from tb_emp
+where tb_emp.entry_date > (select tb_emp.entry_date from tb_emp where name = '阮小五');
