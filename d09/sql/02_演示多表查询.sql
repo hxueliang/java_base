@@ -199,3 +199,42 @@ where tb_emp.entry_date > '2015-01-01';
 select *
 from tb_emp
 where tb_emp.entry_date > (select tb_emp.entry_date from tb_emp where name = '阮小五');
+
+
+/**********************列/行子查询**********************/
+/*
+    列子查询：结果是单列多行
+        使用场景：经常用于多个值的或者关系，可以结合in(列子查询结果)、not in(列子查询结果)
+    行子查询：结果是单行多列
+        使用场景：经常用于多个值一起做等值判断，(列1, 列2...) = (行子查询结果)、(列1, 列2...) != (行子查询结果)
+ */
+
+/**********************案例1：查询 "教研部" 和 "咨询部" 的所有员工信息**********************/
+-- 1.查询 "教研部" 和 "咨询部" 的id
+select id
+from tb_dept
+where name in ('教研部', '咨询部');
+-- 2.查询 部门id 为 教研部id 或 咨询部id，的员工
+select *
+from tb_emp
+where dept_id in (2, 3);
+-- 合并
+select *
+from tb_emp
+where dept_id in (select id from tb_dept where name in ('教研部', '咨询部'));
+/**********************案例2：查询与 "李忠" 的薪资 及 职位都相同的员工信息**********************/
+-- 1.查询李忠的薪资和职位
+select salary, job
+from tb_emp
+where name = '李忠';
+-- 2.查询与李忠的薪资和职位相同的员工
+select *
+from tb_emp
+where (salary, job) = (5000, 5)
+  and name != '李忠';
+-- 合并
+select *
+from tb_emp
+where (salary, job) = (select salary, job from tb_emp where name = '李忠')
+  and name != '李忠';
+
