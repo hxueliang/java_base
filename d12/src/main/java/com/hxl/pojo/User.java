@@ -1,5 +1,6 @@
 package com.hxl.pojo;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,4 +25,6 @@ public class User {
     private String remark; // 备注，50字以内
     private LocalDateTime createTime; // 创建时间
     private LocalDateTime updateTime; // 修改时间
+    @TableField(exist = false)
+    private Dept dept; // 部门
 }
