@@ -1,0 +1,42 @@
+package com.hxl.aspect;
+
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
+import org.springframework.stereotype.Component;
+
+/*
+AOP:
+    作用: 不改变源码的情况下对类中功能进行增强
+    jdk提供了动态代理技术:
+        代理：牛逼对象
+        目标对象: 弱鸡对象
+    核心思想: 学会创建代理:
+        自己创建代理:
+           Object proxy =  Proxy.newProxyInstance(ClassLoader loader, Class<?>[] interfaces, InvocationHandler h)
+
+        让AOP帮你创建代理:
+            概念:
+                链接点: 指的所有的IOC容器中的所有类中的功能
+                切入点: 哪些想要被增强的功能叫做切入点
+                通知: 增强的逻辑
+                织入类型: 增强逻辑的织入方式(前置, 后置, 环绕, .......)
+                切面:  切入点 + 通知 + 织入类型
+            总结: 我们只需要会写切面类, 告知增强加入到哪些切入点即可
+
+         如何写切面呢
+            步骤:
+                1.导入AOP的起步依赖
+                2.开启AOP, 在启动类上添加 @EnableAspectJAutoProxy  ==> 开启切面自动代理
+                3.定义切面类, 使用 @Aspect 标注这个是一个切面类
+                4.在切面类中定义方法, 方法上内部写增强逻辑,
+                5.方法上使用 @Before 等标注织入类型的注解, 配置切入点表达式命中要增强的方法即可
+ */
+
+@Component
+@Aspect // 标注是一个切面类
+public class ManEnhance {
+    @Before("execution( * com.hxl.aop.Man.fnB())")
+    public void before() {
+        System.out.println("前置代码执行");
+    }
+}
