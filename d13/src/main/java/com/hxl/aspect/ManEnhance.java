@@ -1,7 +1,6 @@
 package com.hxl.aspect;
 
-import org.aspectj.lang.annotation.Aspect;
-import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.annotation.*;
 import org.springframework.stereotype.Component;
 
 /*
@@ -30,6 +29,10 @@ AOP:
                 3.定义切面类, 使用 @Aspect 标注这个是一个切面类
                 4.在切面类中定义方法, 方法上内部写增强逻辑,
                 5.方法上使用 @Before 等标注织入类型的注解, 配置切入点表达式命中要增强的方法即可
+                    @Before: 前置通知
+                    @After: 后置通知
+                    @AfterReturning: 返回通知
+                    @AfterThrowing: 异常通知
  */
 
 @Component
@@ -37,6 +40,21 @@ AOP:
 public class ManEnhance {
     @Before("execution( * com.hxl.aop.Man.fnB())")
     public void before() {
-        System.out.println("前置代码执行");
+        System.out.println("前置增强~");
+    }
+
+    @After("execution( * com.hxl.aop.Man.fnB())")
+    public void after() {
+        System.out.println("后置增强~");
+    }
+
+    @AfterReturning("execution( * com.hxl.aop.Man.fnB())")
+    public void afterReturning() {
+        System.out.println("返回增强~");
+    }
+
+    @AfterThrowing("execution( * com.hxl.aop.Man.fnB())")
+    public void afterThrowing() {
+        System.out.println("异常增强~");
     }
 }
