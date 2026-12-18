@@ -73,3 +73,5 @@ spring-boot-configuration-processor/
 !d10/src/test/**
 !d11/src/test
 !d11/src/test/**
+!d13/src/test
+!d13/src/test/**
