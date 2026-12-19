@@ -1,6 +1,8 @@
 package com.hxl.aspect;
 
-import org.aspectj.lang.annotation.*;
+import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.Around;
+import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
 
 /*
@@ -33,11 +35,31 @@ AOP:
                     @After: 后置通知
                     @AfterReturning: 返回通知
                     @AfterThrowing: 异常通知
+                    @Around: 环绕通知：集成其他增强于一体的综合性注解
+                        1.方法的必须有返回值类型，通常是Object类型
+                        2.方法的参数列表必须是(ProceedingJoinPoint pjp)
+                        3.方法体中通过pjp.proceed()来执行被增强的方法
  */
 
 @Component
 @Aspect // 标注是一个切面类
 public class ManEnhance {
+    @Around("execution( * com.hxl.aop.Man.fnB())")
+    public Object around(ProceedingJoinPoint pjp) {
+        try {
+            System.out.println("前置增强~~~");
+            Object result = pjp.proceed();
+            System.out.println("返回增强~~~");
+            return result;
+        } catch (Throwable e) {
+            System.out.println("异常增强~~~");
+            throw new RuntimeException(e);
+        } finally {
+            System.out.println("后置增强~~~");
+        }
+    }
+
+    /*
     @Before("execution( * com.hxl.aop.Man.fnB())")
     public void before() {
         System.out.println("前置增强~");
@@ -57,4 +79,5 @@ public class ManEnhance {
     public void afterThrowing() {
         System.out.println("异常增强~");
     }
+    */
 }
