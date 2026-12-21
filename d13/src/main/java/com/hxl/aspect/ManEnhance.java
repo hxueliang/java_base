@@ -24,7 +24,7 @@ AOP:
                 切面:  切入点 + 通知 + 织入类型
             总结: 我们只需要会写切面类, 告知增强加入到哪些切入点即可
 
-         如何写切面呢
+        如何写切面呢
             步骤:
                 1.导入AOP的起步依赖
                 2.开启AOP, 在启动类上添加 @EnableAspectJAutoProxy  ==> 开启切面自动代理
@@ -39,6 +39,18 @@ AOP:
                         1.方法的必须有返回值类型，通常是Object类型
                         2.方法的参数列表必须是(ProceedingJoinPoint pjp)
                         3.方法体中通过pjp.proceed()来执行被增强的方法
+        切入点如何编写
+            1.切入点表达式：适合方法名规范的情况
+                "execution( * com.hxl.aop.Man.joint(String, String))"
+                [修饰符] 返回值类型 包名.类名.方法名(参数列表)
+                public * com.hxl.aop.Man.joint(String, String)
+                *: 匹配任意单级包，单个任意类名，单个任意方法名，包名类名方法名的一部分，单个参数
+                    public * *.hxl.aop.Man.joint(String, String)
+                    public * *.hxl.aop.*.joint(String, String)
+                    public * *.hxl.aop.*.find*(String, String)
+                    public * *.hxl.aop.*.find*(*, String)
+                ..: 任意层级的包，任意个数的参数(一般要慎用或者不用，就算用一般也用在参数)
+                     public * *..*.*(。。)
  */
 
 @Component
