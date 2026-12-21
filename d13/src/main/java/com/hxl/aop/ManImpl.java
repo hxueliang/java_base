@@ -1,10 +1,12 @@
 package com.hxl.aop;
 
+import com.hxl.aspect.Log;
 import org.springframework.stereotype.Component;
 
 @Component
 public class ManImpl implements Man {
     @Override
+    @Log(value = "fnA") // 2.使用注解@Log
     public void fnA() {
         System.out.println("fnA");
     }

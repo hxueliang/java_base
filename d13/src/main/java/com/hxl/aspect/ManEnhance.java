@@ -51,11 +51,44 @@ AOP:
                     public * *.hxl.aop.*.find*(*, String)
                 ..: 任意层级的包，任意个数的参数(一般要慎用或者不用，就算用一般也用在参数)
                      public * *..*.*(。。)
+            2.注解方式：方法名不规范的情况
+                注解本质是接口, 反编译后的结果
+                    public interface Log extends java.lang.annotation.Annotation {
+                        String name();
+                    }
+                步骤:
+                    1.定义注解
+                        @Retention(RetentionPolicy.RUNTIME) //注解必须在运行期有效
+                        @Target(ElementType.METHOD) //注解只能修饰方法不能修饰其他内容
+                        public @interface 注解名{
+                            抽象方法;
+                        }
+                    2.使用注解
+                        @注解名(对抽象方法返回值进行赋值即可)
+                格式:
+                    @Around("@annotation(注解的全类名)")
+                    注意事项: 必须加载实现类上不能加在接口的方法上!!!!
  */
 
 @Component
 @Aspect // 标注是一个切面类
 public class ManEnhance {
+
+    @Around("@annotation(com.hxl.aspect.Log)") // @annotation代表使用注解方式，编写切入点
+    public Object log(ProceedingJoinPoint pjp) {
+        try {
+            System.out.println("前置增强~~~@annotation");
+            Object result = pjp.proceed();
+            System.out.println("返回增强~~~@annotation");
+            return result;
+        } catch (Throwable e) {
+            System.out.println("异常增强~~~@annotation");
+            throw new RuntimeException(e);
+        } finally {
+            System.out.println("后置增强~~~@annotation");
+        }
+    }
+
     @Around("execution( * com.hxl.aop.Man.joint(String, String))")
     public Object all(ProceedingJoinPoint pjp) {
         try {

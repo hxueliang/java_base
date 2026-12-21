@@ -21,4 +21,11 @@ public class AOPTest {
         String s = man.joint("   我   ", "   你   ");
         System.out.println(s);
     }
+
+    @Test
+    public void testLog() {
+        man.fnA();
+        System.out.println();
+        man.fnB();
+    }
 }
