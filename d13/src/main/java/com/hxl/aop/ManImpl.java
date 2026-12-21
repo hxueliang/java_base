@@ -14,4 +14,9 @@ public class ManImpl implements Man {
         System.out.println("fnB");
         // int i = 10 / 0;
     }
+
+    @Override
+    public String joint(String a, String b) {
+        return "".concat(a).concat("和").concat(b);
+    }
 }

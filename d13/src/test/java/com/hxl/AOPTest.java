@@ -15,4 +15,10 @@ public class AOPTest {
         man.fnA();
         man.fnB();
     }
+
+    @Test
+    public void testAdd() {
+        String s = man.joint("   我   ", "   你   ");
+        System.out.println(s);
+    }
 }

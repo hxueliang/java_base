@@ -44,6 +44,32 @@ AOP:
 @Component
 @Aspect // 标注是一个切面类
 public class ManEnhance {
+    @Around("execution( * com.hxl.aop.Man.joint(String, String))")
+    public Object all(ProceedingJoinPoint pjp) {
+        try {
+            System.out.println("前置增强~~~");
+            Object[] args = pjp.getArgs();
+            // 串改参数
+            for (int i = 0; i < args.length; i++) {
+                if (args[i] instanceof String) {
+                    args[i] = ((String) args[i]).trim();
+                }
+            }
+            Object result = pjp.proceed(args);
+            // 串改返回值：
+            if (result instanceof String) {
+                result = "我们 = " + result;
+            }
+            System.out.println("返回增强~~~");
+            return result;
+        } catch (Throwable e) {
+            System.out.println("异常增强~~~");
+            throw new RuntimeException(e);
+        } finally {
+            System.out.println("后置增强~~~");
+        }
+    }
+
     @Around("execution( * com.hxl.aop.Man.fnB())")
     public Object around(ProceedingJoinPoint pjp) {
         try {
